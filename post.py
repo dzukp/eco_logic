@@ -31,7 +31,7 @@ class Post(IoObject, ModbusDataObject):
         self.valve_osmos = None
         self.valve_intensive = None
         self.valve_out_water = None
-        self.valve_out_foam = None
+        self.valve_antifrost = None
         self.pump = None
         self.current_func = FuncNames.STOP
         self.func_number = len(FuncNames.all_funcs())
@@ -57,7 +57,7 @@ class Post(IoObject, ModbusDataObject):
         self.alarm_reset_timeout = 10.0
         self.alarm_reset_timer = Ton()
         self.alarm = False
-        self.antifreeze_timeout = 30.0
+        self.antifreeze_timeout = 10.0
         self.mb_cells_idx = None
         self.func_steps = {
             name: MultiValvePumpSteps(f'{name}_steps', self)
@@ -79,7 +79,7 @@ class Post(IoObject, ModbusDataObject):
             FuncNames.COLD_WATER: [self.valve_cold_water],
             FuncNames.OSMOSIS: [self.valve_osmos, ],
             FuncNames.INTENSIVE: [self.valve_intensive],
-            FuncNames.STOP: [self.valve_cold_water],
+            FuncNames.STOP: [self.valve_antifrost],
         }
         for func_name, step in self.func_steps.items():
             if func_name in valves:

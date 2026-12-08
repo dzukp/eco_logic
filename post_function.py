@@ -318,7 +318,7 @@ class StopSteps(MultiValveSteps):
         self.valve = self.ton.process(run=True, timeout=self.owner.antifreeze_timeout)
         if self._last_open_valve != self.valve:
             self._last_open_valve = self.valve
-            self.logger.info(f'Antifreeze start' if self.valve else f'Antifreeze stop')
+            self.logger.info(f'Antifrost start' if self.valve else f'Antifrost stop')
         if self.need_stop:
             return self.idle
         return None
