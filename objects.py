@@ -142,14 +142,14 @@ def get_object(post_quantity=8):
                             'do_open': 'do_1_6',
                             'mb_cells_idx': 75
                         },
-                        'valve_out_water': {
+                        'valve_water_discharge': {
                             'class': Valve,
                             'do_open': None,
                             'mb_cells_idx': 77
                         },
                         'valve_antifrost': {
-                            'class': Valve,
-                            'do_open': None,
+                            'class': NOValve,
+                            'do_close': None,
                             'mb_cells_idx': 79
                         },
                         'valve_intensive': {
@@ -197,13 +197,13 @@ def get_object(post_quantity=8):
                             'class': Valve,
                             'do_open': 'do_1_18'
                         },
-                        'valve_out_water': {
+                        'valve_water_discharge': {
                             'class': Valve,
                             'do_open': None
                         },
                         'valve_antifrost': {
-                            'class': Valve,
-                            'do_open': None
+                            'class': NOValve,
+                            'do_close': None
                         },
                         'valve_intensive': {
                             'class': Valve,
@@ -249,13 +249,13 @@ def get_object(post_quantity=8):
                             'class': Valve,
                             'do_open': 'do_1_22'
                         },
-                        'valve_out_water': {
+                        'valve_water_discharge': {
                             'class': Valve,
                             'do_open': 'do_1_23'
                         },
                         'valve_antifrost': {
-                            'class': Valve,
-                            'do_open': 'do_1_24'
+                            'class': NOValve,
+                            'do_close': 'do_1_24'
                         },
                         'valve_intensive': {
                             'class': Valve,
@@ -301,13 +301,13 @@ def get_object(post_quantity=8):
                             'class': Valve,
                             'do_open': 'do_2_6'
                         },
-                        'valve_out_water': {
+                        'valve_water_discharge': {
                             'class': Valve,
                             'do_open': 'do_2_7'
                         },
                         'valve_antifrost': {
-                            'class': Valve,
-                            'do_open': 'do_2_8'
+                            'class': NOValve,
+                            'do_close': 'do_2_8'
                         },
                         'valve_intensive': {
                             'class': Valve,
@@ -359,13 +359,13 @@ def get_object(post_quantity=8):
                         'class': Valve,
                         'do_open': 'do_3_6'
                     },
-                    'valve_out_water': {
+                    'valve_water_discharge': {
                         'class': Valve,
                         'do_open': 'do_3_7'
                     },
                     'valve_antifrost': {
-                        'class': Valve,
-                        'do_open': 'do_3_8'
+                        'class': NOValve,
+                        'do_close': 'do_3_8'
                     },
                     'valve_intensive': {
                         'class': Valve,
@@ -411,13 +411,13 @@ def get_object(post_quantity=8):
                         'class': Valve,
                         'do_open': 'do_3_14'
                     },
-                    'valve_out_water': {
+                    'valve_water_discharge': {
                         'class': Valve,
                         'do_open': 'do_3_15'
                     },
                     'valve_antifrost': {
-                        'class': Valve,
-                        'do_open': 'do_3_16'
+                        'class': NOValve,
+                        'do_close': 'do_3_16'
                     },
                     'valve_intensive': {
                         'class': Valve,
@@ -463,13 +463,13 @@ def get_object(post_quantity=8):
                         'class': Valve,
                         'do_open': 'do_3_22'
                     },
-                    'valve_out_water': {
+                    'valve_water_discharge': {
                         'class': Valve,
                         'do_open': 'do_3_23'
                     },
                     'valve_antifrost': {
-                        'class': Valve,
-                        'do_open': 'do_3_24'
+                        'class': NOValve,
+                        'do_close': 'do_3_24'
                     },
                     'valve_intensive': {
                         'class': Valve,
@@ -515,13 +515,13 @@ def get_object(post_quantity=8):
                         'class': Valve,
                         'do_open': 'do_4_6'
                     },
-                    'valve_out_water': {
+                    'valve_water_discharge': {
                         'class': Valve,
                         'do_open': 'do_4_7'
                     },
                     'valve_antifrost': {
-                        'class': Valve,
-                        'do_open': 'do_4_8'
+                        'class': NOValve,
+                        'do_close': 'do_4_8'
                     },
                     'valve_intensive': {
                         'class': Valve,
@@ -556,7 +556,7 @@ def get_object(post_quantity=8):
         obj['children']['valve_cold_water']['mb_cells_idx'] = start_addr + 11
         obj['children']['valve_hot_water']['mb_cells_idx'] = start_addr + 13
         obj['children']['valve_osmos']['mb_cells_idx'] = start_addr + 15
-        obj['children']['valve_out_water']['mb_cells_idx'] = start_addr + 17
+        obj['children']['valve_water_discharge']['mb_cells_idx'] = start_addr + 17
         obj['children']['valve_antifrost']['mb_cells_idx'] = start_addr + 19
         obj['children']['valve_intensive']['mb_cells_idx'] = start_addr + 21
         obj['children']['pump']['mb_cells_idx'] = start_addr + 23
@@ -568,9 +568,9 @@ def get_object(post_quantity=8):
         obj['children']['valve_cold_water']['do_open'] = f'do_{module_number}_{(post_number - 1) % 2 * 9 + 4}'
         obj['children']['valve_hot_water']['do_open'] = f'do_{module_number}_{(post_number - 1) % 2 * 9 + 5}'
         obj['children']['valve_osmos']['do_open'] = f'do_{module_number}_{(post_number - 1) % 2 * 9 + 6}'
-        obj['children']['valve_antifrost']['do_open'] = f'do_{module_number}_{(post_number - 1) % 2 * 9 + 7}'
+        obj['children']['valve_antifrost']['do_close'] = f'do_{module_number}_{(post_number - 1) % 2 * 9 + 7}'
+        obj['children']['valve_water_discharge']['do_open'] = f'do_{module_number}_{(post_number - 1) % 2 * 9 + 8}'
         obj['children']['valve_intensive']['do_open'] = f'do_{module_number}_{(post_number - 1) % 2 * 9 + 9}'
-        obj['children']['valve_out_water']['do_open'] = None
         obj['children']['pump']['ao_command'] = f'fc{post_number}_ao_1'
         obj['children']['pump']['ao_frequency'] = f'fc{post_number}_ao_2'
         obj['children']['pump']['ai_status'] = f'fc{post_number}_ai_1'

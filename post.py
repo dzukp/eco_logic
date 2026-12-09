@@ -30,8 +30,8 @@ class Post(IoObject, ModbusDataObject):
         self.valve_hot_water = None
         self.valve_osmos = None
         self.valve_intensive = None
-        self.valve_out_water = None
         self.valve_antifrost = None
+        self.valve_water_discharge = None
         self.pump = None
         self.current_func = FuncNames.STOP
         self.func_number = len(FuncNames.all_funcs())
@@ -89,6 +89,7 @@ class Post(IoObject, ModbusDataObject):
 
         for valves in valves.values():
             self.all_valves.update(valves)
+        self.all_valves.add(self.valve_water_discharge)
 
         self.pump.reset()
 

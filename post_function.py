@@ -157,7 +157,7 @@ class MultiValveSteps(BaseSteps):
             self.ton.reset()
             return self.idle
 
-    def get_opened_valves(self):
+    def get_opened_valves(self) -> list:
         res = []
         if self.valve:
             res += self.valves_link
@@ -300,7 +300,14 @@ class StopSteps(MultiValveSteps):
 
     def __init__(self, name, owner, *args, **kwargs):
         super().__init__(name, owner, *args, **kwargs)
+        self.valve_water_discharge = False
         self._last_open_valve = False
+
+    def get_opened_valves(self) -> list:
+        valves = super().get_opened_valves()
+        if self.valve_water_discharge:
+            valves.append(self.owner.valve_water_discharge)
+        return valves
 
     def step_first(self):
         self._last_open_valve = False
@@ -309,6 +316,7 @@ class StopSteps(MultiValveSteps):
 
     def main_step(self):
         self.pump = 0
+        self.valve_water_discharge = not self.ton.process(True, timeout=1.0)
         if not self.owner.antifreeze_timeout:
             self.valve = False
             return None
