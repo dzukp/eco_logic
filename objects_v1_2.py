@@ -325,7 +325,7 @@ def get_object(post_quantity=10):
         if post_number <= 3:
             obj['ai_pressure'] = f'ai_1_{post_number}'
         elif post_number <= 6:
-            obj['ai_pressure'] = f'ai_2_{post_number - 3}' if post_number != 4 else 'ai_2_4'
+            obj['ai_pressure'] = f'ai_2_{post_number - 3}'
         else:
             obj['ai_pressure'] = f'ai_3_{post_number - 6}'
 
