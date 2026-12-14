@@ -322,8 +322,10 @@ def get_object(post_quantity=10):
         obj['children']['valve_intensive']['mb_cells_idx'] = start_addr + 21
         obj['children']['pump']['mb_cells_idx'] = start_addr + 23
 
-        if post_number <= 3:
+        if post_number < 3:
             obj['ai_pressure'] = f'ai_1_{post_number}'
+        elif post_number == 3:
+            obj['ai_pressure'] = f'ai_1_4'
         elif post_number <= 6:
             obj['ai_pressure'] = f'ai_2_{post_number - 3}'
         else:
