@@ -132,7 +132,7 @@ def get_object(post_quantity=10):
                         },
                         'valve_b3': {
                             'class': Valve,
-                            'do_open': 'dio_1_o_2',
+                            'do_open': 'dio_1_o_4',
                             'mb_cells_idx': 42
                         },
                         'tank_b1': {
